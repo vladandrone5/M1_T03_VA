@@ -1,0 +1,6 @@
+| ID | Question / conflict | Sources checked | What I ran | Decision | Why the other option is wrong | Confidence | Who |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D01 | Should we extract `gpio_lite.sv` with or without `GPIO_DBG` enabled? | data/rtl/gpio/gpio_lite.f:2, data/notes/review_2026-06-12.md:7 | `python3 src/extract_ports.py` -> `out/gpio_lite.ports.json` | Extract the default build (without `GPIO_DBG`) | In `gpio_lite.f`, `+define+GPIO_DBG` is commented out, and the review notes say the debug register is only for FPGA debug builds. | high | Androne Vlad |
+| D02 | In `tmr_lite.sv`, the top comment says `VERSION` is `1.1`, but the RTL code sets it to `1.2`. Which one is right? | data/rtl/tmr/tmr_lite.sv:22, data/rtl/tmr/tmr_lite.sv:170, data/rtl/tmr/tmr_pkg.sv:17-18, data/notes/review_2026-06-12.md:4 | `grep -n "VERSION\|VER_" data/rtl/tmr/tmr_lite.sv data/rtl/tmr/tmr_pkg.sv` | Use the RTL code value (`1.2`: `VER_MAJOR=1`, `VER_MINOR=2`) | The review notes confirm that the header comment in `tmr_lite.sv` was not updated after rev 0.9 and that the RTL code is the source of truth. | high | Androne Vlad |
+| D03 | [TODO: Member B] | | | | | | |
+| D04 | [TODO: Member B] | | | | | | |
