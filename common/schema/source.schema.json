@@ -1,0 +1,8 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"source.schema.json","title":"Evidence for one extracted item",
+ "type":"object","additionalProperties":false,"required":["file","quote"],
+ "properties":{
+  "file":{"type":"string","description":"input file name, relative to the inputs folder"},
+  "page":{"type":["integer","null"],"minimum":1,"description":"1-based PDF page, null for text/RTL"},
+  "line":{"type":["integer","null"],"minimum":1,"description":"1-based line for text/RTL, null for PDF"},
+  "section":{"type":["string","null"],"description":"section number or heading, e.g. '4.2'"},
+  "quote":{"type":"string","minLength":3,"description":"exact words copied from the input (whitespace may differ)"}}}

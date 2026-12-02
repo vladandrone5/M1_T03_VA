@@ -1,0 +1,14 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"vplan_row.schema.json","title":"Verification-plan row",
+ "type":"object","additionalProperties":false,
+ "required":["id","spec_refs","requirement","fault_model","coverage_item","stimulus","observation","check","signoff"],
+ "properties":{
+  "id":{"type":"string","pattern":"^[A-Z0-9_]+-VP-[0-9]{2,4}$"},
+  "spec_refs":{"type":"array","minItems":1,"items":{"type":"string"},"description":"ids of spec sentences"},
+  "requirement":{"type":"string"},
+  "fault_model":{"type":"string","description":"what bug this row is meant to catch"},
+  "coverage_item":{"type":"string","description":"coverpoint/bin or cover property that proves the scenario happened"},
+  "stimulus":{"type":"string","description":"knob or sequence that drives the scenario"},
+  "observation":{"type":"string","description":"signal, transaction or register where the effect is seen"},
+  "check":{"type":"string","description":"scoreboard compare or assertion that fails on the bug"},
+  "signoff":{"type":"string","description":"condition for this row to be closed"},
+  "waiver":{"type":["string","null"]}}}

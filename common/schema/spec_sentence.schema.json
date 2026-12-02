@@ -1,0 +1,8 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"spec_sentence.schema.json","title":"Atomic testable requirement",
+ "type":"object","additionalProperties":false,"required":["id","ip","category","text","source"],
+ "properties":{
+  "id":{"type":"string","pattern":"^[A-Z0-9_]+-[A-Z]+-[0-9]{2,4}$","description":"<IP>-<CAT>-<NN>, e.g. TMR-REG-03"},
+  "ip":{"type":"string"},
+  "category":{"enum":["function","register","timing","reset","error"]},
+  "text":{"type":"string","minLength":5,"description":"one requirement, one sentence, testable"},
+  "source":{"$ref":"source.schema.json"}}}
