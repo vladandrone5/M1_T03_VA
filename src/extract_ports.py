@@ -6,12 +6,12 @@ rtl_root_path = Path("data/rtl")
 out_dir = Path("out")
 unsupported_log = Path("results/unsupported.txt")
 
-dir_map = {
-    pyslang.ArgumentDirection.In: "in",
-    pyslang.ArgumentDirection.Out: "out",
-    pyslang.ArgumentDirection.Inout: "inout",
-    pyslang.ArgumentDirection.Ref: "ref",
-}
+# dir_map = {
+#     pyslang.ArgumentDirection.In: "in",
+#     pyslang.ArgumentDirection.Out: "out",
+#     pyslang.ArgumentDirection.Inout: "inout",
+#     pyslang.ArgumentDirection.Ref: "ref",
+# }
 
 def parse_parameter_values(val): #pyslang -> int sau string
     s = str(val)
@@ -30,19 +30,15 @@ def extract_module(
     include_dirs: list[Path] | None = None,
     unsupported: list[str] | None = None,
 ) -> list[dict]:
-    bag = pyslang.Bag()
-    if include_dirs:
-        opts = pyslang.PreprocessorOptions()
-        opts.additionalincludePaths = [str(d) for d in include_dirs]
-        bag.set(opts)
     
-    compilation = pyslang.Compilation(bag)
+    compilation = pyslang.Compilation()
+    sm = compilation.sourceManager
 
     for ef in (extra_files or []):
-        t = pyslang.SyntaxTree.fromFile(str(ef), compilation.sourceManager, bag)
+        t = pyslang.SyntaxTree.fromFile(str(ef), sm)
         compilation.addSyntaxTree(t)
     
-    main_tree = pyslang.SyntaxTree.fromFile(str(rtl_path), compilation.sourceManager, bag)
+    main_tree = pyslang.SyntaxTree.fromFile(str(rtl_path), sm)
     compilation.addSyntaxTree(main_tree)
 
     sm = compilation.sourceManager
@@ -65,7 +61,7 @@ def extract_module(
 
         for member in body:
             if member.kind == pyslang.SymbolKind.Port:
-                direction = dir_map.get(member.direction, str(member.direction).lower())
+                direction = str(member.direction).split(".")[-1].lower()
                 try:
                     width = int(member.type.bitWidth)
                 except Exception:
@@ -119,7 +115,7 @@ def main():
         modules = extract_module(
             rtl_path,
             extra_files = extra_files,
-            inculde_dirs = include_dirs,
+            include_dirs = include_dirs,
             unsupported = unsupported,
         )
 
