@@ -31,14 +31,14 @@ def extract_module(
     unsupported: list[str] | None = None,
 ) -> list[dict]:
     
-    compilation = pyslang.Compilation()
-    sm = compilation.sourceManager
+    sm = pyslang.SourceManager()
+    compilation = pyslang.ast.Compilation()
 
     for ef in (extra_files or []):
-        t = pyslang.SyntaxTree.fromFile(str(ef), sm)
+        t = pyslang.syntax.SyntaxTree.fromFile(str(ef), sm)
         compilation.addSyntaxTree(t)
     
-    main_tree = pyslang.SyntaxTree.fromFile(str(rtl_path), sm)
+    main_tree = pyslang.syntax.SyntaxTree.fromFile(str(rtl_path), sm)
     compilation.addSyntaxTree(main_tree)
 
     sm = compilation.sourceManager
@@ -60,7 +60,7 @@ def extract_module(
         params = []
 
         for member in body:
-            if member.kind == pyslang.SymbolKind.Port:
+            if member.kind == pyslang.ast.SymbolKind.Port:
                 direction = str(member.direction).split(".")[-1].lower()
                 try:
                     width = int(member.type.bitWidth)
@@ -78,7 +78,7 @@ def extract_module(
                     "width": width,
                     "line": sm.getLineNumber(member.location),
                 })
-            elif member.kind == pyslang.SymbolKind.Parameter:
+            elif member.kind == pyslang.ast.SymbolKind.Parameter:
                 if getattr(member, "isLocalParam", False):
                     continue
                 params.append({

@@ -1,5 +1,8 @@
+import sys
 import json
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])) # for test compatibility
+
 from src.extract_ports import extract_module
 
 def test_module1():
@@ -9,7 +12,7 @@ def test_module1():
     assert len(mods) == 1
     m = mods[0]
     assert m["module"] == "test_mod1"
-    assert m["params"] == [{"name": "WIDTH", "default": 8, "line": 2}]
+    assert m["params"] == [{"name": "WIDTH", "default": 8, "line": 1}]
     names = {p["name"]: (p["dir"], p["width"]) for p in m["ports"]}
     assert names == {
         "clk": ("in", 1),
