@@ -1,0 +1,73 @@
+{
+  "module": "uart_rx",
+  "file": "uart_rx.v",
+  "ports": [
+    {
+      "name": "clk",
+      "dir": "in",
+      "width": 1,
+      "line": 37
+    },
+    {
+      "name": "rst",
+      "dir": "in",
+      "width": 1,
+      "line": 38
+    },
+    {
+      "name": "m_axis_tdata",
+      "dir": "out",
+      "width": 8,
+      "line": 43
+    },
+    {
+      "name": "m_axis_tvalid",
+      "dir": "out",
+      "width": 1,
+      "line": 44
+    },
+    {
+      "name": "m_axis_tready",
+      "dir": "in",
+      "width": 1,
+      "line": 45
+    },
+    {
+      "name": "rxd",
+      "dir": "in",
+      "width": 1,
+      "line": 50
+    },
+    {
+      "name": "busy",
+      "dir": "out",
+      "width": 1,
+      "line": 55
+    },
+    {
+      "name": "overrun_error",
+      "dir": "out",
+      "width": 1,
+      "line": 56
+    },
+    {
+      "name": "frame_error",
+      "dir": "out",
+      "width": 1,
+      "line": 57
+    },
+    {
+      "name": "prescale",
+      "dir": "in",
+      "width": 16,
+      "line": 62
+    }
+  ],
+  "params": [
+    {
+      "name": "DATA_WIDTH",
+      "default": 8,
+      "line": 34
+    }
+  ]
+}

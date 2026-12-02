@@ -1,0 +1,40 @@
+@echo off
+setlocal EnableExtensions
+
+REM Always run from the repo root (the folder where run_all.bat sits)
+pushd "%~dp0"
+
+REM Use the local .venv Python if present, otherwise fall back to PATH python
+if exist ".venv\Scripts\python.exe" (
+    set "PY=.venv\Scripts\python.exe"
+) else (
+    set "PY=python"
+)
+
+echo [1/4] Extracting ports and parameters...
+"%PY%" src\extract_ports.py
+if errorlevel 1 goto :fail
+
+echo [2/4] Extracting registers...
+"%PY%" src\extract_regs.py
+if errorlevel 1 goto :fail
+
+echo [3/4] Validating schema and evidence...
+"%PY%" common\validate.py data\hand\three_registers.reg.jsonl out\tmr.reg.jsonl out\gpio.reg.jsonl --inputs data
+if errorlevel 1 goto :fail
+
+echo [4/4] Running pytest suite...
+if not exist "results" mkdir "results"
+"%PY%" -m pytest tests\ > results\test_summary.txt
+if errorlevel 1 goto :fail
+
+echo Done. Test summary written to results\test_summary.txt
+popd
+exit /b 0
+
+:fail
+set "ERR=%errorlevel%"
+echo.
+echo [ERROR] Step failed with exit code %ERR%.
+popd
+exit /b %ERR%

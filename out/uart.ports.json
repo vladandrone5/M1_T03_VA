@@ -1,0 +1,103 @@
+{
+  "module": "uart",
+  "file": "uart.v",
+  "ports": [
+    {
+      "name": "clk",
+      "dir": "in",
+      "width": 1,
+      "line": 37
+    },
+    {
+      "name": "rst",
+      "dir": "in",
+      "width": 1,
+      "line": 38
+    },
+    {
+      "name": "s_axis_tdata",
+      "dir": "in",
+      "width": 8,
+      "line": 43
+    },
+    {
+      "name": "s_axis_tvalid",
+      "dir": "in",
+      "width": 1,
+      "line": 44
+    },
+    {
+      "name": "s_axis_tready",
+      "dir": "out",
+      "width": 1,
+      "line": 45
+    },
+    {
+      "name": "m_axis_tdata",
+      "dir": "out",
+      "width": 8,
+      "line": 50
+    },
+    {
+      "name": "m_axis_tvalid",
+      "dir": "out",
+      "width": 1,
+      "line": 51
+    },
+    {
+      "name": "m_axis_tready",
+      "dir": "in",
+      "width": 1,
+      "line": 52
+    },
+    {
+      "name": "rxd",
+      "dir": "in",
+      "width": 1,
+      "line": 57
+    },
+    {
+      "name": "txd",
+      "dir": "out",
+      "width": 1,
+      "line": 58
+    },
+    {
+      "name": "tx_busy",
+      "dir": "out",
+      "width": 1,
+      "line": 63
+    },
+    {
+      "name": "rx_busy",
+      "dir": "out",
+      "width": 1,
+      "line": 64
+    },
+    {
+      "name": "rx_overrun_error",
+      "dir": "out",
+      "width": 1,
+      "line": 65
+    },
+    {
+      "name": "rx_frame_error",
+      "dir": "out",
+      "width": 1,
+      "line": 66
+    },
+    {
+      "name": "prescale",
+      "dir": "in",
+      "width": 16,
+      "line": 71
+    }
+  ],
+  "params": [
+    {
+      "name": "DATA_WIDTH",
+      "default": 8,
+      "line": 34
+    }
+  ]
+}

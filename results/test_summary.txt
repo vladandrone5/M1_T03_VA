@@ -1,6 +1,10 @@
-============================= test session starts ==============================
-platform darwin -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-rootdir: /Users/dilaraandrone/Documents/probleme_vlad/an4/VPSDM/M1_T03_VA
-collected 0 items
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\anton\Downloads\M1_T03_VA
+plugins: anyio-4.16.0, platformdirs-4.14.0
+collected 7 items
 
-============================ no tests ran in 0.01s =============================
+tests\test_ports.py ...                                                  [ 42%]
+tests\test_regs.py ....                                                  [100%]
+
+============================== 7 passed in 1.24s ==============================

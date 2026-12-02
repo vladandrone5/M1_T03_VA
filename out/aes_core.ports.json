@@ -1,0 +1,73 @@
+{
+  "module": "aes_core",
+  "file": "aes_core.v",
+  "ports": [
+    {
+      "name": "clk",
+      "dir": "in",
+      "width": 1,
+      "line": 43
+    },
+    {
+      "name": "reset_n",
+      "dir": "in",
+      "width": 1,
+      "line": 44
+    },
+    {
+      "name": "encdec",
+      "dir": "in",
+      "width": 1,
+      "line": 46
+    },
+    {
+      "name": "init",
+      "dir": "in",
+      "width": 1,
+      "line": 47
+    },
+    {
+      "name": "next",
+      "dir": "in",
+      "width": 1,
+      "line": 48
+    },
+    {
+      "name": "ready",
+      "dir": "out",
+      "width": 1,
+      "line": 49
+    },
+    {
+      "name": "key",
+      "dir": "in",
+      "width": 256,
+      "line": 51
+    },
+    {
+      "name": "keylen",
+      "dir": "in",
+      "width": 1,
+      "line": 52
+    },
+    {
+      "name": "block",
+      "dir": "in",
+      "width": 128,
+      "line": 54
+    },
+    {
+      "name": "result",
+      "dir": "out",
+      "width": 128,
+      "line": 55
+    },
+    {
+      "name": "result_valid",
+      "dir": "out",
+      "width": 1,
+      "line": 56
+    }
+  ],
+  "params": []
+}

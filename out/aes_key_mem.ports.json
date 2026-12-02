@@ -1,0 +1,67 @@
+{
+  "module": "aes_key_mem",
+  "file": "aes_key_mem.v",
+  "ports": [
+    {
+      "name": "clk",
+      "dir": "in",
+      "width": 1,
+      "line": 42
+    },
+    {
+      "name": "reset_n",
+      "dir": "in",
+      "width": 1,
+      "line": 43
+    },
+    {
+      "name": "key",
+      "dir": "in",
+      "width": 256,
+      "line": 45
+    },
+    {
+      "name": "keylen",
+      "dir": "in",
+      "width": 1,
+      "line": 46
+    },
+    {
+      "name": "init",
+      "dir": "in",
+      "width": 1,
+      "line": 47
+    },
+    {
+      "name": "round",
+      "dir": "in",
+      "width": 4,
+      "line": 49
+    },
+    {
+      "name": "round_key",
+      "dir": "out",
+      "width": 128,
+      "line": 50
+    },
+    {
+      "name": "ready",
+      "dir": "out",
+      "width": 1,
+      "line": 51
+    },
+    {
+      "name": "sboxw",
+      "dir": "out",
+      "width": 32,
+      "line": 54
+    },
+    {
+      "name": "new_sboxw",
+      "dir": "in",
+      "width": 32,
+      "line": 55
+    }
+  ],
+  "params": []
+}
