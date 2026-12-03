@@ -6,3 +6,5 @@ data/rtl/.DS_Store
 tests/__pycache__/
 .pytest_cache
 src/__pycache__
+
+out/
