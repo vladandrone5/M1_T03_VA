@@ -27,3 +27,5 @@ The whole project structure was modified so it's easier to navigate all the modu
 - **What was used and where:** Used the drafted template text for `docs/M1.md`, rows `D01` and `D02` in `DECISIONS.md`, and this `ai-log/<YourName>.md` file.
 - **How it was checked:** Opened `data/rtl/gpio/gpio_lite.f`, `data/rtl/tmr/tmr_lite.sv`, `data/rtl/tmr/tmr_pkg.sv`, and `data/notes/review_2026-06-12.md` to verify every line number and fact cited in `DECISIONS.md` and `docs/M1.md`.
 - **What was changed or rejected and why:** Let Member B's placeholders empty and structured the answer and data spots for Member A.
+
+grep -n "VERSION\|VER_" data/rtl/tmr/tmr_lite.sv data/rtl/tmr/tmr_pkg.sv

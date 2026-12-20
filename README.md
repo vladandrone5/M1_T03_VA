@@ -9,3 +9,9 @@
 ### For running everything: 
  
 `./run_all.sh`
+ 
+ 
+### Latest updates [20 Dec]
+- Implemented the `eval_confidence.py` for calculating the confidence score (low, medium, high)
+- Currently the results of confidence and comparison are converted from `.json` to `.csv` for a more readable version (first step, then improve if necessary)
+- Modified the `run_all.sh` and `run_all.bat` files to be able to call `eval_confidence.py`
