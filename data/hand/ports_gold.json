@@ -1,0 +1,210 @@
+{
+    "gpio_lite": {
+      "file": "data/rtl/gpio/gpio_lite.sv",
+      "params": [],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "rst_n", "dir": "in", "width": 1},
+        {"name": "s_awaddr", "dir": "in", "width": 8},
+        {"name": "s_awvalid", "dir": "in", "width": 1},
+        {"name": "s_awready", "dir": "out", "width": 1},
+        {"name": "s_wdata", "dir": "in", "width": 32},
+        {"name": "s_wstrb", "dir": "in", "width": 4},
+        {"name": "s_wvalid", "dir": "in", "width": 1},
+        {"name": "s_wready", "dir": "out", "width": 1},
+        {"name": "s_bresp", "dir": "out", "width": 2},
+        {"name": "s_bvalid", "dir": "out", "width": 1},
+        {"name": "s_bready", "dir": "in", "width": 1},
+        {"name": "s_araddr", "dir": "in", "width": 8},
+        {"name": "s_arvalid", "dir": "in", "width": 1},
+        {"name": "s_arready", "dir": "out", "width": 1},
+        {"name": "s_rdata", "dir": "out", "width": 32},
+        {"name": "s_rresp", "dir": "out", "width": 2},
+        {"name": "s_rvalid", "dir": "out", "width": 1},
+        {"name": "s_rready", "dir": "in", "width": 1},
+        {"name": "hw_data_in", "dir": "in", "width": 32},
+        {"name": "hw_data_in_we", "dir": "in", "width": 1},
+        {"name": "reg_data_out", "dir": "out", "width": 32},
+        {"name": "reg_dir", "dir": "out", "width": 32},
+        {"name": "reg_rise_en", "dir": "out", "width": 32},
+        {"name": "reg_fall_en", "dir": "out", "width": 32},
+        {"name": "hw_set_irq_stat", "dir": "in", "width": 32},
+        {"name": "reg_debounce", "dir": "out", "width": 32},
+        {"name": "irq_any", "dir": "out", "width": 1}
+      ]
+    },
+    "tmr_lite": {
+      "file": "data/rtl/tmr/tmr_lite.sv",
+      "params": [],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "rst_n", "dir": "in", "width": 1},
+        {"name": "s_awaddr", "dir": "in", "width": 8},
+        {"name": "s_awvalid", "dir": "in", "width": 1},
+        {"name": "s_awready", "dir": "out", "width": 1},
+        {"name": "s_wdata", "dir": "in", "width": 32},
+        {"name": "s_wstrb", "dir": "in", "width": 4},
+        {"name": "s_wvalid", "dir": "in", "width": 1},
+        {"name": "s_wready", "dir": "out", "width": 1},
+        {"name": "s_bresp", "dir": "out", "width": 2},
+        {"name": "s_bvalid", "dir": "out", "width": 1},
+        {"name": "s_bready", "dir": "in", "width": 1},
+        {"name": "s_araddr", "dir": "in", "width": 8},
+        {"name": "s_arvalid", "dir": "in", "width": 1},
+        {"name": "s_arready", "dir": "out", "width": 1},
+        {"name": "s_rdata", "dir": "out", "width": 32},
+        {"name": "s_rresp", "dir": "out", "width": 2},
+        {"name": "s_rvalid", "dir": "out", "width": 1},
+        {"name": "s_rready", "dir": "in", "width": 1},
+        {"name": "reg_ctrl", "dir": "out", "width": 32},
+        {"name": "reg_load", "dir": "out", "width": 32},
+        {"name": "hw_count", "dir": "in", "width": 32},
+        {"name": "hw_count_we", "dir": "in", "width": 1},
+        {"name": "reg_prescale", "dir": "out", "width": 32},
+        {"name": "hw_status", "dir": "in", "width": 32},
+        {"name": "hw_status_we", "dir": "in", "width": 1},
+        {"name": "reg_irq_en", "dir": "out", "width": 32},
+        {"name": "hw_set_irq_stat", "dir": "in", "width": 32},
+        {"name": "reg_scratch", "dir": "out", "width": 32},
+        {"name": "irq", "dir": "out", "width": 1}
+      ]
+    },
+    "aes_core": {
+      "file": "data/rtl/third_party/aes/aes_core.v",
+      "params": [],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "reset_n", "dir": "in", "width": 1},
+        {"name": "encdec", "dir": "in", "width": 1},
+        {"name": "init", "dir": "in", "width": 1},
+        {"name": "next", "dir": "in", "width": 1},
+        {"name": "ready", "dir": "out", "width": 1},
+        {"name": "key", "dir": "in", "width": 256},
+        {"name": "keylen", "dir": "in", "width": 1},
+        {"name": "block", "dir": "in", "width": 128},
+        {"name": "result", "dir": "out", "width": 128},
+        {"name": "result_valid", "dir": "out", "width": 1}
+      ]
+    },
+    "aes_decipher_block": {
+      "file": "data/rtl/third_party/aes/aes_decipher_block.v",
+      "params": [],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "reset_n", "dir": "in", "width": 1},
+        {"name": "next", "dir": "in", "width": 1},
+        {"name": "keylen", "dir": "in", "width": 1},
+        {"name": "round", "dir": "out", "width": 4},
+        {"name": "round_key", "dir": "in", "width": 128},
+        {"name": "block", "dir": "in", "width": 128},
+        {"name": "new_block", "dir": "out", "width": 128},
+        {"name": "ready", "dir": "out", "width": 1}
+      ]
+    },
+    "aes_encipher_block": {
+      "file": "data/rtl/third_party/aes/aes_encipher_block.v",
+      "params": [],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "reset_n", "dir": "in", "width": 1},
+        {"name": "next", "dir": "in", "width": 1},
+        {"name": "keylen", "dir": "in", "width": 1},
+        {"name": "round", "dir": "out", "width": 4},
+        {"name": "round_key", "dir": "in", "width": 128},
+        {"name": "sboxw", "dir": "out", "width": 32},
+        {"name": "new_sboxw", "dir": "in", "width": 32},
+        {"name": "block", "dir": "in", "width": 128},
+        {"name": "new_block", "dir": "out", "width": 128},
+        {"name": "ready", "dir": "out", "width": 1}
+      ]
+    },
+    "aes_inv_sbox": {
+      "file": "data/rtl/third_party/aes/aes_inv_sbox.v",
+      "params": [],
+      "ports": [
+        {"name": "sboxw", "dir": "in", "width": 32},
+        {"name": "new_sboxw", "dir": "out", "width": 32}
+      ]
+    },
+    "aes_key_mem": {
+      "file": "data/rtl/third_party/aes/aes_key_mem.v",
+      "params": [],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "reset_n", "dir": "in", "width": 1},
+        {"name": "key", "dir": "in", "width": 256},
+        {"name": "keylen", "dir": "in", "width": 1},
+        {"name": "init", "dir": "in", "width": 1},
+        {"name": "round", "dir": "in", "width": 4},
+        {"name": "round_key", "dir": "out", "width": 128},
+        {"name": "ready", "dir": "out", "width": 1},
+        {"name": "sboxw", "dir": "out", "width": 32},
+        {"name": "new_sboxw", "dir": "in", "width": 32}
+      ]
+    },
+    "aes_sbox": {
+      "file": "data/rtl/third_party/aes/aes_sbox.v",
+      "params": [],
+      "ports": [
+        {"name": "sboxw", "dir": "in", "width": 32},
+        {"name": "new_sboxw", "dir": "out", "width": 32}
+      ]
+    },
+    "uart": {
+      "file": "data/rtl/third_party/verilog-uart/uart.v",
+      "params": [
+        {"name": "DATA_WIDTH", "default": 8}
+      ],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "rst", "dir": "in", "width": 1},
+        {"name": "s_axis_tdata", "dir": "in", "width": 8},
+        {"name": "s_axis_tvalid", "dir": "in", "width": 1},
+        {"name": "s_axis_tready", "dir": "out", "width": 1},
+        {"name": "m_axis_tdata", "dir": "out", "width": 8},
+        {"name": "m_axis_tvalid", "dir": "out", "width": 1},
+        {"name": "m_axis_tready", "dir": "in", "width": 1},
+        {"name": "rxd", "dir": "in", "width": 1},
+        {"name": "txd", "dir": "out", "width": 1},
+        {"name": "tx_busy", "dir": "out", "width": 1},
+        {"name": "rx_busy", "dir": "out", "width": 1},
+        {"name": "rx_overrun_error", "dir": "out", "width": 1},
+        {"name": "rx_frame_error", "dir": "out", "width": 1},
+        {"name": "prescale", "dir": "in", "width": 16}
+      ]
+    },
+    "uart_rx": {
+      "file": "data/rtl/third_party/verilog-uart/uart_rx.v",
+      "params": [
+        {"name": "DATA_WIDTH", "default": 8}
+      ],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "rst", "dir": "in", "width": 1},
+        {"name": "m_axis_tdata", "dir": "out", "width": 8},
+        {"name": "m_axis_tvalid", "dir": "out", "width": 1},
+        {"name": "m_axis_tready", "dir": "in", "width": 1},
+        {"name": "rxd", "dir": "in", "width": 1},
+        {"name": "busy", "dir": "out", "width": 1},
+        {"name": "overrun_error", "dir": "out", "width": 1},
+        {"name": "frame_error", "dir": "out", "width": 1},
+        {"name": "prescale", "dir": "in", "width": 16}
+      ]
+    },
+    "uart_tx": {
+      "file": "data/rtl/third_party/verilog-uart/uart_tx.v",
+      "params": [
+        {"name": "DATA_WIDTH", "default": 8}
+      ],
+      "ports": [
+        {"name": "clk", "dir": "in", "width": 1},
+        {"name": "rst", "dir": "in", "width": 1},
+        {"name": "s_axis_tdata", "dir": "in", "width": 8},
+        {"name": "s_axis_tvalid", "dir": "in", "width": 1},
+        {"name": "s_axis_tready", "dir": "out", "width": 1},
+        {"name": "txd", "dir": "out", "width": 1},
+        {"name": "busy", "dir": "out", "width": 1},
+        {"name": "prescale", "dir": "in", "width": 16}
+      ]
+    }
+  }
