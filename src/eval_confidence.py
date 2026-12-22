@@ -13,9 +13,28 @@ FACT_FIELDS = ("offset", "width", "reset", "access")
 CONFIDENCE_FIELD = "confidence"
 
 
+def _iter_reg_files(path_or_dir: Path) -> list[Path]:
+    """Return register JSONL files from a directory or a single file path.
+
+    Supports both `*.reg.jsonl` and `regs_*_gold.jsonl`. Loads `*.reg.jsonl` first,
+    then `regs_*_gold.jsonl` so full gold files take precedence when deduplicating by (IP, NAME).
+    """
+    if path_or_dir.is_file():
+        return [path_or_dir]
+    seen: set[Path] = set()
+    files: list[Path] = []
+    for pattern in ("*.reg.jsonl", "regs_*_gold.jsonl"):
+        for p in sorted(path_or_dir.glob(pattern)):
+            rp = p.resolve()
+            if rp not in seen:
+                seen.add(rp)
+                files.append(p)
+    return files
+
+
 def load_json(directory: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    for path in sorted(directory.glob("*.reg.jsonl")):
+    for path in _iter_reg_files(directory):
         with path.open("r", encoding="utf-8") as fh:
             for line_no, raw in enumerate(fh, start=1):
                 line = raw.strip()
@@ -31,7 +50,6 @@ def load_json(directory: Path) -> list[dict[str, Any]]:
 
 
 def get_row_key(row: dict[str, Any]) -> tuple[str, str]:
-    
     ip = str(row.get("ip", "UNKNOWN")).strip().upper()
     name = str(row.get("name", "")).strip().upper()
     if not name and row.get("id"):
@@ -40,7 +58,6 @@ def get_row_key(row: dict[str, Any]) -> tuple[str, str]:
 
 
 def normalize_value(value: Any) -> str:
-    
     if value is None:
         return ""
     if isinstance(value, int):
@@ -57,7 +74,6 @@ def normalize_value(value: Any) -> str:
 
 
 def get_confidence(row: dict[str, Any], field: str) -> str:
-
     conf = row.get(CONFIDENCE_FIELD)
     if isinstance(conf, dict):
         return str(conf.get(field, "none")).strip().lower()
@@ -72,7 +88,6 @@ def evaluate_ip(
     fact_fields: tuple[str, ...] = FACT_FIELDS,
     stratify_by_confidence: bool = True,
 ) -> dict[str, dict[str, int]]:
-
     gold_total_facts = len(gold_by_key) * len(fact_fields)
     buckets: dict[str, dict[str, int]] = defaultdict(
         lambda: {"facts_total": 0, "facts_correct": 0, "gold_total": gold_total_facts}
@@ -81,7 +96,7 @@ def evaluate_ip(
     for key, gold_row in gold_by_key.items():
         pred_row = pred_by_key.get(key)
         if pred_row is None:
-            continue  
+            continue
         for field in fact_fields:
             bucket = get_confidence(pred_row, field) if stratify_by_confidence else "all"
             buckets[bucket]["facts_total"] += 1
@@ -133,7 +148,7 @@ def main() -> int:
         type=Path,
         nargs="+",
         required=True,
-        help="One or more directories containing gold *.reg.jsonl files",
+        help="One or more directories/files containing gold *.reg.jsonl or regs_*_gold.jsonl files",
     )
     parser.add_argument("--pred-dir", type=Path, required=True, help="Directory with predicted *.reg.jsonl files")
     parser.add_argument(
@@ -160,12 +175,13 @@ def main() -> int:
     else:
         base_by_key = pred_by_key
 
+    total_gold_all = sum(len(ip_gold) * len(FACT_FIELDS) for ip_gold in gold_by_ip.values())
     all_rows: list[dict[str, Any]] = []
     agg_tool: dict[str, dict[str, int]] = defaultdict(
-        lambda: {"facts_total": 0, "facts_correct": 0, "gold_total": 0}
+        lambda: {"facts_total": 0, "facts_correct": 0, "gold_total": total_gold_all}
     )
     agg_base: dict[str, dict[str, int]] = defaultdict(
-        lambda: {"facts_total": 0, "facts_correct": 0, "gold_total": 0}
+        lambda: {"facts_total": 0, "facts_correct": 0, "gold_total": total_gold_all}
     )
 
     for ip_name in sorted(gold_by_ip.keys()):
@@ -174,14 +190,14 @@ def main() -> int:
         tool_buckets = evaluate_ip(ip_gold, pred_by_key, stratify_by_confidence=True)
         all_rows.extend(build_csv(ip_name, "tool_confidence", tool_buckets))
         for lvl, st in tool_buckets.items():
-            for k in ("facts_total", "facts_correct", "gold_total"):
-                agg_tool[lvl][k] += st[k]
+            agg_tool[lvl]["facts_total"] += st["facts_total"]
+            agg_tool[lvl]["facts_correct"] += st["facts_correct"]
 
         base_buckets = evaluate_ip(ip_gold, base_by_key, stratify_by_confidence=False)
         all_rows.extend(build_csv(ip_name, "baseline_no_confidence", base_buckets))
         for lvl, st in base_buckets.items():
-            for k in ("facts_total", "facts_correct", "gold_total"):
-                agg_base[lvl][k] += st[k]
+            agg_base[lvl]["facts_total"] += st["facts_total"]
+            agg_base[lvl]["facts_correct"] += st["facts_correct"]
 
     all_rows.extend(build_csv("ALL", "tool_confidence", dict(agg_tool)))
     all_rows.extend(build_csv("ALL", "baseline_no_confidence", dict(agg_base)))
