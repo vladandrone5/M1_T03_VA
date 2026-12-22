@@ -71,3 +71,40 @@
   - Re-ran `run_all.bat` after merging with Member A's `main` branch and verified all 7 tests in `tests/test_ports.py` and `tests/test_regs.py` pass, `validate.py` reports 0 invalid records, and `results/unsupported.txt` has no `[regs]` errors.
 - **What Was Changed or Rejected & Why:**
   - Rejected the earlier `pyslang.PreprocessorOptions` approach because it is incompatible with `pyslang==12.2.0`; replaced with `pyslang.driver.Driver` which resolved both the `GPIO_DBG` macro test and the `tmr_pkg.sv` timescale error.
+
+---
+
+  ## Entry 6 — 2026-12-22
+- **Tool & Version:** Google Gemini (Web)
+- **Full Prompt:**
+  > Considering the aforementioned future task of reading already used sverilog syntax from big opensource projects and adding logic in our scripts so that there is as higher of a chance of finding all ports and important signals, do this task(study at least 5 cores Ibex, Isolde, CVA6, BOOM, Served/RI32, at least a couple of peripherics and their interfaces APB, AHB, AXI, SPI, I2C,USB and any other things you would find important(memory, RAM, SRAM, DRAM, ROM, .etc)). After doing all this, please format and write the ones you studied and the logic added to the scripts to cover all of this. Then scan the files that test stuff created by my colleague and see where there would be mismatches or where something could be added.
+  *(Attachments: `git pull` diff screenshot, `src/eval_confidence.py`, `src/extract_ports.py`, `src/extract_regs.py`, `tests/test_faults.py`, `tests/test_ports.py`, `tests/test_regs.py`, `DECISIONS.md`, `run_all.sh`)*
+- **What Was Used & Where:**
+  - Open-source RTL syntax study covering 6 RISC-V cores (Ibex, ISOLDE/Cheshire, CVA6, BOOM, SERV, CV32E40P/PicoRV32), 6 peripheral/bus interfaces (APB, AHB, AXI, SPI, I2C, USB), and memories (SRAM, DRAM, ROM).
+  - Upgraded `src/extract_ports.py` (`pyslang.driver.Driver`, `InterfacePort`, `TypeParameter`, unpacked array bit-width calculation, `signal_roles` classification, tightened `DIR_COMMENT_RE` + block-comment conflict check).
+  - Upgraded `src/extract_regs.py` (multi-protocol address/data matching, active-low/active-high/ternary resets, `initial`-block filtering, two-process `*_d`/`*_q` tracking, OpenTitan `prim_subreg` parsing, `WO`/`W1C`/`W0C`/`RC` access inference, per-fact `confidence` dict, `--baseline` flag, and `UnsupportedLogger`-compatible `results/unsupported.txt` formatting).
+  - Added register fault-injection and open-source idiom unit tests to `tests/test_faults.py`.
+- **How It Was Checked:**
+  - Audited every upgraded key against `tests/test_ports.py`, `tests/test_faults.py`, `src/eval_confidence.py`, and `common/schema/register_row.schema.json`.
+  - Ran `run_all.bat` and `pytest tests/` locally to verify zero regressions on existing tests and clean pass on all new open-source/fault tests.
+- **What Was Changed or Rejected & Why:**
+  - Kept `m["ports"]` and `m["params"]` dict shapes untouched in `extract_ports.py` and placed new metadata (`interface_ports`, `type_params`, `signal_roles`) at top level so Member A's exact dict equality assertions in `tests/test_ports.py` remained valid.
+  - Mapped `W1S` bitwise writes to schema-valid `"RW"` with `"medium"` confidence rather than emitting `"W1S"`, because `register_row.schema.json` only allows `RW`, `RO`, `WO`, `W1C`, `W0C`, `RC`.
+
+  ---
+  
+  ## Entry 8 — 2026-12-22
+- **Tool & Version:** Google Gemini (Web)
+- **Full Prompt:**
+  > create the gold sets for the register checking as it is for the ports, but change the naming format to include regs_*_gold.jsonl
+- **What Was Used & Where:**
+  - Created full M2 register gold sets: `data/hand/regs_tmr_gold.jsonl` (10 TMR registers, 40 facts) and `data/hand/regs_gpio_gold.jsonl` (8 default GPIO registers, 32 facts) — AI-assisted and verified against RTL.
+  - Patched `src/eval_confidence.py` (`_iter_reg_files()` to load `regs_*_gold.jsonl` alongside `*.reg.jsonl`, and fixed the `"ALL"` recall aggregation bug to divide by `total_gold_all`).
+  - Added `test_gold_register_files_pass_schema()` in `tests/test_regs.py`.
+- **How It Was Checked:**
+  - Checked every register offset, bit field, reset value, access type, and source quote against `tmr_pkg.sv`, `tmr_lite.sv`, `tmr_defines.svh`, and `gpio_lite.sv`.
+  - Ran `run_all.bat`, verified `pytest tests/test_regs.py` passed on both gold files, and inspected `results/eval_m2.csv` (`gold_facts = 40` for TMR, `32` for GPIO, `72` for ALL).
+- **What Was Changed or Rejected & Why:**
+  - Changed the suggested `tmr_gold.reg.jsonl` / `gpio_gold.reg.jsonl` filenames to `regs_tmr_gold.jsonl` / `regs_gpio_gold.jsonl` for naming consistency with `ports_gold.json`, and used temporary `.reg.jsonl` copies in `pytest` so `common/validate.py` could validate them without modifying the validator script.
+
+---
